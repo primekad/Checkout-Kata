@@ -8,8 +8,13 @@ public class FakeStore: IStore
     {
         _inventory = inventory;
     }
-    public StoreItem? GetItem(string sku)
+    public StoreItem GetItem(string sku)
     {
-        return _inventory.GetValueOrDefault(sku);
+        return _inventory[sku];
+    }
+
+    public bool ItemExists(string sku)
+    {
+        return _inventory.ContainsKey(sku);
     }
 }

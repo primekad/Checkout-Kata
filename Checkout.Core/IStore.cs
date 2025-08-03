@@ -2,5 +2,6 @@
 
 public interface IStore
 {
-    StoreItem? GetItem(string sku);
+    StoreItem GetItem(string sku);
+    bool ItemExists(string sku);
 }

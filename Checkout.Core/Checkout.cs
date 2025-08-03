@@ -28,6 +28,8 @@ public class Checkout:ICheckout
 
     public void Scan(string item)
     {
+        if (!_store.ItemExists(item))
+            throw new InvalidOperationException($"Item {item} does not exist in store");
         if(!_scannedItems.TryAdd(item, 1))
             _scannedItems[item]++;
     }
