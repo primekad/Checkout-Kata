@@ -20,4 +20,8 @@
     <Using Include="NUnit.Framework" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Checkout.Core\Checkout.Core.csproj" />
+  </ItemGroup>
+
 </Project>
