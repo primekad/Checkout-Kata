@@ -135,4 +135,26 @@ public class CheckoutTests
 
         Assert.That(total, Is.EqualTo(45));
     }
+    
+    [Test]
+    public void ScanRegularPricedItems_ShouldReturnStandardPrice()
+    {
+        var checkout = new Checkout(_store);
+
+        checkout.Scan("C");
+        checkout.Scan("D");
+
+        var total = checkout.GetTotalPrice();
+
+        Assert.That(total, Is.EqualTo(35));
+    }
+    
+    [Test]
+    public void ScanUnknownItem_ShouldThrowException()
+    {
+        var checkout = new Checkout(_store);
+
+        var exception = Assert.Throws<InvalidOperationException>(() => checkout.Scan("E"));
+        Assert.That(exception.Message, Does.Contain("Item E does not exist in store"));
+    }
 }
