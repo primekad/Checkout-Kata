@@ -87,4 +87,32 @@ public class CheckoutTests
 
         Assert.That(total, Is.EqualTo(260));
     }
+    
+    [Test]
+    public void ScanFourItemsA_ShouldApplyBulkDiscountPlusRegularPrice()
+    {
+        var checkout = new Checkout(new PricingRule());
+
+        checkout.Scan("A");
+        checkout.Scan("A");
+        checkout.Scan("A");
+        checkout.Scan("A");
+
+        var total = checkout.GetTotalPrice();
+
+        Assert.That(total, Is.EqualTo(180));
+    }
+    
+    [Test]
+    public void ScanTwoItemsB_ShouldApplyBulkDiscount()
+    {
+        var checkout = new Checkout(new PricingRule());
+
+        checkout.Scan("B");
+        checkout.Scan("B");
+
+        var total = checkout.GetTotalPrice();
+
+        Assert.That(total, Is.EqualTo(45));
+    }
 }
