@@ -5,11 +5,11 @@ namespace Checkout.Core;
 public class Checkout:ICheckout
 {
     private readonly Dictionary<string, int> _scannedItems = new();
-    private readonly Dictionary<string, StoreItem> _storeItems;
+    private readonly IStore _store;
 
-    public Checkout(Dictionary<string, StoreItem> storeItems)
+    public Checkout(IStore store)
     {
-        _storeItems = storeItems;
+        _store = store;
     }
 
     public int GetTotalPrice()
@@ -19,8 +19,8 @@ public class Checkout:ICheckout
         {
             int quantity = item.Value;
             string sku = item.Key;
-            var product = _storeItems[sku];
-            total += product.PricingRule.CalculatePrice(quantity, product.UnitPrice);
+            var storeItem = _store.GetItem(sku);
+            total += storeItem.PricingRule.CalculatePrice(quantity, storeItem.UnitPrice);
         }
      
         return total;
