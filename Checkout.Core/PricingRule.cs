@@ -20,6 +20,12 @@ public class PricingRule:IPricingRule
             int remainingItems = quantity % 3; 
             total +=  (discountBundle* 130) +  (remainingItems* unitPrice);
         }
+        else if(item == "B" && quantity >= 2)
+        {
+            int discountBundle = quantity / 2;
+            int remainingItems = quantity % 2; 
+            total +=  (discountBundle* 45) +  (remainingItems* unitPrice);
+        }
         else
         {
             total += quantity * unitPrice;
