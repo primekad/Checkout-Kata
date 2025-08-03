@@ -45,4 +45,30 @@ public class CheckoutTests
 
         Assert.That(total, Is.EqualTo(80));
     }
+
+    [Test]
+    public void ScanTwoItemsA_ShouldReturnRegularPrice()
+    {
+        var checkout = new Checkout();
+        
+        checkout.Scan("A");
+        checkout.Scan("A");
+        
+        int total = checkout.GetTotalPrice();
+        
+        Assert.That(total,Is.EqualTo(100));
+    }
+
+    [Test]
+    public void ScanThreeItemsA_ShouldApplyBulkDiscount()
+    {
+        var checkout = new Checkout();
+        
+        checkout.Scan("A");
+        checkout.Scan("A");
+        checkout.Scan("A");
+        var total = checkout.GetTotalPrice();
+
+        Assert.That(total, Is.EqualTo(130));
+    }
 }
