@@ -21,4 +21,15 @@ public class CheckoutTests
         
         Assert.That(total, Is.EqualTo(50));
     }
+
+    [Test]
+    public void ScanSingleItemB_ShouldReturnCorrectPrice()
+    {
+        var checkout = new Checkout();
+        
+        checkout.Scan("B");
+        int total = checkout.GetTotalPrice();
+        
+        Assert.That(total, Is.EqualTo(30));
+    }
 }
