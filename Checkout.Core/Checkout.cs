@@ -4,6 +4,6 @@ public class Checkout
 {
     public int GetTotalPrice()
     {
-        throw new NotImplementedException();
+        return 0;
     }
 }
