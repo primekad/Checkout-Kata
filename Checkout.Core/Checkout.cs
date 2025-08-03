@@ -15,7 +15,18 @@ public class Checkout:ICheckout
         int total = 0;
         foreach (var item in _scannedItems)
         {
-            total += item.Value * _priceList[item.Key];
+            int quantity = item.Value;
+            int unitPrice = _priceList[item.Key];
+            if (item.Key == "A" && item.Value >= 3)
+            {
+                int discountBundle = quantity / 3;
+                int remainingItems = quantity % 3; 
+                total +=  (discountBundle* 130) +  (remainingItems* unitPrice);
+            }
+            else
+            {
+                total += quantity * unitPrice;
+            }
         }
      
         return total;
