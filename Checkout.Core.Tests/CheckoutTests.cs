@@ -1,11 +1,28 @@
-﻿namespace Checkout.Core.Tests;
+﻿using Checkout.Core.PricingRules;
+
+namespace Checkout.Core.Tests;
 
 public class CheckoutTests
 {
+    Dictionary<string, StoreItem> _itemsInStore;
+    
+    [SetUp]
+    public void Setup()
+    {
+        //set up items in store
+        _itemsInStore = new Dictionary<string, StoreItem>
+        {
+            { "A", new StoreItem("A", 50, new BulkDiscountPricingRule(3, 130)) },
+            { "B", new StoreItem("B", 30, new BulkDiscountPricingRule(2, 45)) },
+            { "C", new StoreItem("C", 20, new RegularPricingRule()) },
+            { "D", new StoreItem("D", 15, new RegularPricingRule()) }
+        };
+    }
+    
     [Test]
     public void NoItemsScanned_ShouldReturnZero()
     {
-        var checkout = new Checkout(new PricingRule());
+        var checkout = new Checkout(_itemsInStore);
         int price = checkout.GetTotalPrice();
         
         Assert.That(price, Is.EqualTo(0));
@@ -14,7 +31,7 @@ public class CheckoutTests
     [Test]
     public void ScanSingleItemA_ShouldReturnCorrectPrice()
     {
-        var checkout = new Checkout(new PricingRule());
+        var checkout = new Checkout(_itemsInStore);
         
         checkout.Scan("A");
         int total = checkout.GetTotalPrice();
@@ -25,7 +42,7 @@ public class CheckoutTests
     [Test]
     public void ScanSingleItemB_ShouldReturnCorrectPrice()
     {
-        var checkout = new Checkout(new PricingRule());
+        var checkout = new Checkout(_itemsInStore);
         
         checkout.Scan("B");
         int total = checkout.GetTotalPrice();
@@ -36,7 +53,7 @@ public class CheckoutTests
     [Test]
     public void ScanDifferentItems_ShouldReturnCorrectTotalPrice()
     {
-        var checkout = new Checkout(new PricingRule());
+        var checkout = new Checkout(_itemsInStore);
         
         checkout.Scan("A");
         checkout.Scan("B");
@@ -49,7 +66,7 @@ public class CheckoutTests
     [Test]
     public void ScanTwoItemsA_ShouldReturnRegularPrice()
     {
-        var checkout = new Checkout(new PricingRule());
+        var checkout = new Checkout(_itemsInStore);
         
         checkout.Scan("A");
         checkout.Scan("A");
@@ -62,7 +79,7 @@ public class CheckoutTests
     [Test]
     public void ScanThreeItemsA_ShouldApplyBulkDiscount()
     {
-        var checkout = new Checkout(new PricingRule());
+        var checkout = new Checkout(_itemsInStore);
         
         checkout.Scan("A");
         checkout.Scan("A");
@@ -75,7 +92,7 @@ public class CheckoutTests
     [Test]
     public void ScanSixItemsA_ShouldApplyMultipleBulkDiscounts()
     {
-        var checkout = new Checkout(new PricingRule());
+        var checkout = new Checkout(_itemsInStore);
 
         checkout.Scan("A");
         checkout.Scan("A");
@@ -91,7 +108,7 @@ public class CheckoutTests
     [Test]
     public void ScanFourItemsA_ShouldApplyBulkDiscountPlusRegularPrice()
     {
-        var checkout = new Checkout(new PricingRule());
+        var checkout = new Checkout(_itemsInStore);
 
         checkout.Scan("A");
         checkout.Scan("A");
@@ -106,7 +123,7 @@ public class CheckoutTests
     [Test]
     public void ScanTwoItemsB_ShouldApplyBulkDiscount()
     {
-        var checkout = new Checkout(new PricingRule());
+        var checkout = new Checkout(_itemsInStore);
 
         checkout.Scan("B");
         checkout.Scan("B");
