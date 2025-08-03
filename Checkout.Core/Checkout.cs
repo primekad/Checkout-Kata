@@ -3,30 +3,19 @@
 public class Checkout:ICheckout
 {
     private readonly Dictionary<string, int> _scannedItems = new();
-    private readonly Dictionary<string, int> _priceList = new()
+    private readonly IPricingRule _pricingRule;
+
+    public Checkout(IPricingRule pricingRule)
     {
-        { "A", 50 },
-        { "B", 30 },
-        { "C", 20 },
-        { "D", 15 }
-    };
+        _pricingRule = pricingRule;
+    }
+
     public int GetTotalPrice()
     {
         int total = 0;
         foreach (var item in _scannedItems)
         {
-            int quantity = item.Value;
-            int unitPrice = _priceList[item.Key];
-            if (item.Key == "A" && item.Value >= 3)
-            {
-                int discountBundle = quantity / 3;
-                int remainingItems = quantity % 3; 
-                total +=  (discountBundle* 130) +  (remainingItems* unitPrice);
-            }
-            else
-            {
-                total += quantity * unitPrice;
-            }
+            total += _pricingRule.CalculatePrice(item.Key, item.Value);
         }
      
         return total;
